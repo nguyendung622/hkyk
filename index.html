@@ -99,15 +99,70 @@
         <div class="field span-4">
           <label for="ghiChu">Ghi chú</label>
           <textarea id="ghiChu" name="ghiChu" rows="4"
-                    placeholder="* Không đăng ký khách sạn&#10;* Ăn chay&#10;* Đến sớm - ngày nào ? Về trễ - ngày nào ? (Nếu muốn ở cùng KS của Hội khóa)"></textarea>
+                    placeholder="* Ăn chay&#10;* Đến sớm - ngày nào ? Về trễ - ngày nào ? (Nếu muốn ở cùng KS của Hội khóa)"></textarea>
         </div>
       </div>
     </section>
 
-    <!-- ============ 2. NGƯỜI ĐI KÈM ============ -->
+    <!-- ============ 2. HÌNH THỨC THAM GIA ============ -->
     <section class="card">
       <header class="card-head">
         <span class="step">2</span>
+        <div>
+          <h2>Hình thức tham gia &amp; khách sạn</h2>
+          <p class="hint">Chạm chọn <strong>một</strong> ô bên dưới — áp dụng cho cả phiếu (bác sĩ và người đi kèm) <span class="req">*</span></p>
+        </div>
+      </header>
+
+      <div class="plans" id="thamGiaGroup" role="radiogroup" aria-label="Hình thức tham gia">
+        <div class="plan" role="group">
+          <div class="plan-head">
+            <span class="plan-title">Tham gia đầy đủ</span>
+            <span class="plan-sub">3 ngày 2 đêm</span>
+          </div>
+          <label class="plan-opt">
+            <input type="radio" name="luaChon" value="Đầy đủ|2">
+            <span>Phòng ngủ 2 người</span>
+          </label>
+          <label class="plan-opt">
+            <input type="radio" name="luaChon" value="Đầy đủ|1">
+            <span>Phòng ngủ 1 người</span>
+          </label>
+        </div>
+
+        <div class="plan" role="group">
+          <div class="plan-head">
+            <span class="plan-title">Chỉ tham gia GALA</span>
+            <span class="plan-sub">2 ngày 1 đêm</span>
+          </div>
+          <label class="plan-opt">
+            <input type="radio" name="luaChon" value="Gala|2">
+            <span>Phòng ngủ 2 người</span>
+          </label>
+          <label class="plan-opt">
+            <input type="radio" name="luaChon" value="Gala|1">
+            <span>Phòng ngủ 1 người</span>
+          </label>
+        </div>
+
+        <div class="plan" role="group">
+          <div class="plan-head">
+            <span class="plan-title">BS có nhà tại Huế</span>
+            <span class="plan-sub">Không đăng ký khách sạn</span>
+          </div>
+          <label class="plan-opt">
+            <input type="radio" name="luaChon" value="Nhà tại Huế|">
+            <span>Không cần phòng</span>
+          </label>
+        </div>
+      </div>
+      <p class="err" data-err-for="thamGia"></p>
+    </section>
+
+    <!-- ============ 3. NGƯỜI ĐI KÈM ============ -->
+    <section class="card">
+      <header class="card-head">
+        <span class="step">3</span>
         <div>
           <h2>Danh sách người đi kèm</h2>
           <p class="hint">
@@ -126,7 +181,7 @@
       </button>
     </section>
 
-    <!-- ============ 3. GỬI ============ -->
+    <!-- ============ 4. GỬI ============ -->
     <section class="card summary-card">
       <div class="summary">
         <div>

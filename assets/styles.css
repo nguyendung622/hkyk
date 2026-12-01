@@ -229,6 +229,65 @@ select {
   background: #fff;
 }
 .radio input { width: auto; margin: 0; accent-color: var(--brand); }
+
+/* ---------- Hình thức tham gia: 3 thẻ, loại phòng nằm trong thẻ ---------- */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .9rem;
+}
+.plan {
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.plan-head {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: .3rem;
+}
+.plan-title { font-weight: 700; font-size: 1.02rem; color: var(--ink); }
+.plan-sub   { font-size: .85rem; color: var(--ink-soft); }
+.plan-opt {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  padding: .7rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.plan-opt:hover { border-color: var(--brand); background: #fff; }
+.plan-opt input {
+  width: 1.15rem; height: 1.15rem; margin: 0; flex: none;
+  accent-color: var(--brand);
+}
+.plan-opt:has(input:checked) {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+.plan-opt:has(input:checked) input { accent-color: #fff; }
+.plan-opt:has(input:focus-visible) { outline: 3px solid rgba(15,92,82,.3); outline-offset: 2px; }
+.plan.is-picked {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+  box-shadow: 0 0 0 3px rgba(15,92,82,.12);
+}
+.plans.invalid .plan { border-color: var(--danger); }
 .radio:has(input:checked) {
   border-color: var(--brand);
   background: var(--brand-tint);
@@ -379,4 +438,5 @@ select {
   .summary-card { position: static; }
   .summary { flex-direction: column; align-items: stretch; }
   .btn-primary { width: 100%; }
+  .plans { grid-template-columns: 1fr; }
 }

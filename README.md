@@ -23,7 +23,8 @@ Trình duyệt (GitHub Pages)  ──POST JSON──>  Apps Script Web App  ─�
 ## Bố cục dữ liệu ghi ra Excel
 
 Sheet `dang ky Hoi khoa Hue`, tiêu đề ở dòng 7, dữ liệu từ dòng 8. Bố cục dựa
-trên `export.xlsm` nhưng **đã bỏ hai cột Ngày/Tháng sinh** và **thêm cột Nhóm lớp**.
+trên `export.xlsm` nhưng **đã bỏ hai cột Ngày/Tháng sinh**, **thêm cột Nhóm lớp** và
+thêm các cột M–W theo `TK them.xlsx` (sheet 2).
 
 | Cột | Nội dung | Dòng bác sĩ đăng ký | Dòng người đi kèm |
 |---|---|---|---|
@@ -39,7 +40,19 @@ trên `export.xlsm` nhưng **đã bỏ hai cột Ngày/Tháng sinh** và **thêm
 | J | Giới tính | ✓ (bắt buộc) | ✓ (bắt buộc) |
 | K | CCCD / Hộ chiếu | ✓ | ✓ |
 | L | Số điện thoại | ✓ | để trống |
-| M | Ghi chú | đúng nội dung người dùng gõ | **luôn để trống** |
+| M | Nộp phí HK | *ban tổ chức tự điền* | *ban tổ chức tự điền* |
+| N | Tham gia đầy đủ — Phòng 2 người | `x` nếu chọn | để trống |
+| O | Tham gia đầy đủ — Phòng 1 người | `x` nếu chọn | để trống |
+| P | Chỉ tham gia GALA — Phòng 2 người | `x` nếu chọn | để trống |
+| Q | Chỉ tham gia GALA — Phòng 1 người | `x` nếu chọn | để trống |
+| R | Không đăng ký KS tại Huế (BS có nhà tại Huế) | `x` nếu chọn | để trống |
+| S | Ghi chú | đúng nội dung người dùng gõ | **luôn để trống** |
+| T–W | Đã đóng phí, Tài trợ, Đăng ký KS, Phí hội khoá | *ban tổ chức tự điền* | *ban tổ chức tự điền* |
+| AL | Danh sách tỉnh thành (nguồn dropdown, cột ẩn) | | |
+
+Cột N–R: mỗi phiếu chọn **đúng một** ô (hình thức tham gia + loại phòng),
+áp dụng cho cả đoàn nên chỉ đánh `x` trên dòng bác sĩ đăng ký. Form không
+bao giờ ghi vào cột M và T–W.
 
 Một phiếu = 1 dòng bác sĩ + n dòng người đi kèm ngay bên dưới.
 

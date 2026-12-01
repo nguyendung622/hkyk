@@ -184,6 +184,24 @@
   addBtn.addEventListener('click', addCompanion);
   renumber();
 
+  /* ---------- Hình thức tham gia ---------- */
+
+  /** Tô sáng cả thẻ chứa lựa chọn đang chọn. */
+  function syncThamGia() {
+    $$('.plan').forEach(f => {
+      f.classList.toggle('is-picked', Boolean($('input:checked', f)));
+    });
+    if ($('input[name="luaChon"]:checked')) setErr($('#thamGiaGroup'), 'thamGia', '');
+  }
+  $$('input[name="luaChon"]').forEach(r => r.addEventListener('change', syncThamGia));
+  syncThamGia();
+
+  const THAM_GIA_TEXT = {
+    'Đầy đủ': 'Tham gia đầy đủ (3 ngày 2 đêm)',
+    'Gala': 'Chỉ tham gia GALA (2 ngày 1 đêm)',
+    'Nhà tại Huế': 'BS có nhà tại Huế (không đăng ký KS tại Huế)'
+  };
+
   /* ---------- Kiểm tra dữ liệu ---------- */
 
   function setErr(field, key, text, root = document) {
@@ -260,6 +278,11 @@
     const eYear = checkYear(namSinh);
     if (eYear) bad($('#namSinh'), 'namSinh', eYear);
 
+    // Mỗi ô chọn mang sẵn cả hình thức lẫn loại phòng: "Gala|1", "Nhà tại Huế|"
+    const lcEl = $('input[name="luaChon"]:checked');
+    const [thamGia, phong] = lcEl ? lcEl.value.split('|') : ['', ''];
+    if (!thamGia) bad($('#thamGiaGroup'), 'thamGia', 'Vui lòng chọn hình thức tham gia.');
+
     const nguoiDiKem = $$('[data-companion]', listEl).map((row, idx) => {
       const ten = $('.c-hoTen', row).value.trim();
       if (!ten) bad($('.c-hoTen', row), 'c-hoTen', `Nhập họ tên người đi kèm thứ ${idx + 1}.`, row);
@@ -305,6 +328,7 @@
       firstBad,
       payload: {
         hoTen, lop, tinh, sdt, cccd, gioiTinh, namSinh,
+        thamGia, phong,
         ghiChu: $('#ghiChu').value.trim(),
         nguoiDiKem
       }
@@ -374,7 +398,9 @@
       ['Lớp', payload.lop],
       ['Nơi ở hiện nay', payload.tinh],
       ['Số điện thoại', payload.sdt],
-      ['Số thành viên', String(1 + payload.nguoiDiKem.length)]
+      ['Số thành viên', String(1 + payload.nguoiDiKem.length)],
+      ['Hình thức tham gia', (THAM_GIA_TEXT[payload.thamGia] || payload.thamGia)
+        + (payload.phong ? ` — phòng ${payload.phong} người` : '')]
     ];
     if (payload.nguoiDiKem.length) {
       rows.push(['Người đi kèm',
@@ -400,6 +426,7 @@
     form.reset();
     listEl.innerHTML = '';
     renumber();
+    syncThamGia();
     clearErrors();
     doneScreen.hidden = true;
     form.hidden = false;
